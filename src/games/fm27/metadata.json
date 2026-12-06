@@ -1,0 +1,16 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/clshortfuse/renodx/renodx-metadata-schema.json",
+  "id": "fm27",
+  "title": "Football Manager 27",
+  "maintainers": [
+    "Anthony Carter"
+  ],
+  "status": "experimental",
+  "deploy": {
+    "steam_appid": 4530370,
+    "game_exe": "fm.exe",
+    "api": "d3d12",
+    "architecture": ["x64"],
+    "platform": "steam"
+  }
+}
