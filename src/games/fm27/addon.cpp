@@ -19,12 +19,7 @@
 
 namespace {
 
-renodx::mods::shader::CustomShaders custom_shaders = {
-    // CustomShaderEntry(0x00000000),
-    // CustomSwapchainShader(0x00000000),
-    // BypassShaderEntry(0x00000000),
-    // __ALL_CUSTOM_SHADERS
-};
+renodx::mods::shader::CustomShaders custom_shaders = {__ALL_CUSTOM_SHADERS};
 
 ShaderInjectData shader_injection;
 
@@ -45,13 +40,18 @@ renodx::utils::settings::Settings settings = {
         .key = "ToneMapType",
         .binding = &shader_injection.tone_map_type,
         .value_type = renodx::utils::settings::SettingValueType::INTEGER,
-        .default_value = 3.f,
+        .default_value = 1.f,
         .can_reset = true,
         .label = "Tone Mapper",
         .section = "Tone Mapping",
-        .tooltip = "Sets the tone mapper type",
-        .labels = {"Vanilla", "None", "ACES", "RenoDRT"},
-        .is_visible = []() { return current_settings_mode >= 1; },
+        .tooltip = "Vanilla keeps the game's ACES look in HDR output."
+                   "\nRenoDX extends ACES into HDR highlights."
+                   "\nPsychoV is an alternative perceptual tonemapper.",
+        .labels = {"Vanilla", "RenoDX", "PsychoV"},
+        .parse = [](float value) {
+            if (value == 1.f) return 3.f;
+            if (value == 2.f) return 7.f;
+            return 0.f; },
     },
     new renodx::utils::settings::Setting{
         .key = "ToneMapPeakNits",
@@ -190,7 +190,6 @@ renodx::utils::settings::Settings settings = {
         .section = "Color Grading",
         .max = 2.f,
         .format = "%.2f",
-        .is_visible = []() { return current_settings_mode >= 1; },
     },
     new renodx::utils::settings::Setting{
         .key = "ColorGradeHighlights",
@@ -200,7 +199,6 @@ renodx::utils::settings::Settings settings = {
         .section = "Color Grading",
         .max = 100.f,
         .parse = [](float value) { return value * 0.02f; },
-        .is_visible = []() { return current_settings_mode >= 1; },
     },
     new renodx::utils::settings::Setting{
         .key = "ColorGradeShadows",
@@ -208,9 +206,9 @@ renodx::utils::settings::Settings settings = {
         .default_value = 50.f,
         .label = "Shadows",
         .section = "Color Grading",
+        .tooltip = "Lower for deeper, darker shadows. Higher to lift them.",
         .max = 100.f,
         .parse = [](float value) { return value * 0.02f; },
-        .is_visible = []() { return current_settings_mode >= 1; },
     },
     new renodx::utils::settings::Setting{
         .key = "ColorGradeContrast",
@@ -305,7 +303,7 @@ renodx::utils::settings::Settings settings = {
         .labels = {"Auto", "None", "SRGB", "2.2", "2.4"},
         .is_enabled = []() { return shader_injection.tone_map_type >= 1; },
         .parse = [](float value) {
-            if (value == 0) return shader_injection.gamma_correction + 1.f;
+            if (value == 0) return 0.f;
             return value - 1.f; },
         .is_visible = []() { return current_settings_mode >= 2; },
     },
@@ -345,6 +343,50 @@ renodx::utils::settings::Settings settings = {
         .is_enabled = []() { return shader_injection.tone_map_type >= 1; },
         .parse = [](float value) { return value - 1.f; },
         .is_visible = []() { return current_settings_mode >= 2; },
+    },
+    new renodx::utils::settings::Setting{
+        .value_type = renodx::utils::settings::SettingValueType::BUTTON,
+        .label = "Recommended",
+        .section = "Presets",
+        .tooltip = "Richer, punchier look: deeper shadows, a little more contrast and colour.",
+        .group = "button-line-1",
+        .on_change = []() {
+          renodx::utils::settings::UpdateSettings({
+              {"ToneMapType", 1.f},
+              {"ToneMapGameNits", 203.f},
+              {"ToneMapUINits", 203.f},
+              {"ColorGradeExposure", 1.f},
+              {"ColorGradeHighlights", 50.f},
+              {"ColorGradeShadows", 42.f},
+              {"ColorGradeContrast", 58.f},
+              {"ColorGradeSaturation", 56.f},
+              {"ColorGradeHighlightSaturation", 50.f},
+              {"ColorGradeBlowout", 0.f},
+              {"ColorGradeFlare", 0.f},
+          });
+        },
+    },
+    new renodx::utils::settings::Setting{
+        .value_type = renodx::utils::settings::SettingValueType::BUTTON,
+        .label = "Reset All",
+        .section = "Presets",
+        .tooltip = "Back to the game's own look, shown in HDR.",
+        .group = "button-line-1",
+        .on_change = []() {
+          renodx::utils::settings::UpdateSettings({
+              {"ToneMapType", 1.f},
+              {"ToneMapGameNits", 203.f},
+              {"ToneMapUINits", 203.f},
+              {"ColorGradeExposure", 1.f},
+              {"ColorGradeHighlights", 50.f},
+              {"ColorGradeShadows", 50.f},
+              {"ColorGradeContrast", 50.f},
+              {"ColorGradeSaturation", 50.f},
+              {"ColorGradeHighlightSaturation", 50.f},
+              {"ColorGradeBlowout", 0.f},
+              {"ColorGradeFlare", 0.f},
+          });
+        },
     },
 };
 
@@ -562,7 +604,7 @@ BOOL APIENTRY DllMain(HMODULE h_module, DWORD fdw_reason, LPVOID lpv_reserved) {
           auto* setting = new renodx::utils::settings::Setting{
               .key = "Upgrade_" + key,
               .value_type = renodx::utils::settings::SettingValueType::INTEGER,
-              .default_value = 0.f,
+              .default_value = (key == "R8G8B8A8_TYPELESS") ? 1.f : 0.f,
               .label = key,
               .section = "Resource Upgrades",
               .labels = {
