@@ -9,7 +9,7 @@
   "deploy": {
     "steam_appid": 4530370,
     "game_exe": "fm.exe",
-    "api": "d3d12",
+    "api": "d3d11",
     "architecture": ["x64"],
     "platform": "steam"
   }
