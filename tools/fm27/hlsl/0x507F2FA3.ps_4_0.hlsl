@@ -1,0 +1,688 @@
+// ---- Created with 3Dmigoto v1.3.16 on Mon Dec 07 14:24:10 2026
+Texture2D<float4> t13 : register(t13);
+
+Texture2D<float4> t12 : register(t12);
+
+Texture2D<float4> t11 : register(t11);
+
+Texture2D<float4> t10 : register(t10);
+
+Texture3D<float4> t9 : register(t9);
+
+Texture3D<float4> t8 : register(t8);
+
+Texture3D<float4> t7 : register(t7);
+
+Texture3D<float4> t6 : register(t6);
+
+Texture3D<float4> t5 : register(t5);
+
+Texture3D<float4> t4 : register(t4);
+
+struct t3_t {
+  float val[1];
+};
+StructuredBuffer<t3_t> t3 : register(t3);
+
+struct t2_t {
+  float val[3];
+};
+StructuredBuffer<t2_t> t2 : register(t2);
+
+struct t1_t {
+  float val[3];
+};
+StructuredBuffer<t1_t> t1 : register(t1);
+
+struct t0_t {
+  float val[1];
+};
+StructuredBuffer<t0_t> t0 : register(t0);
+
+SamplerState s2_s : register(s2);
+
+SamplerState s1_s : register(s1);
+
+SamplerState s0_s : register(s0);
+
+cbuffer cb2 : register(b2)
+{
+  float4 cb2[10];
+}
+
+cbuffer cb1 : register(b1)
+{
+  float4 cb1[34];
+}
+
+cbuffer cb0 : register(b0)
+{
+  float4 cb0[176];
+}
+
+
+
+
+// 3Dmigoto declarations
+#define cmp -
+
+
+void main(
+  float4 v0 : SV_POSITION0,
+  float4 v1 : TEXCOORD0,
+  out float4 o0 : SV_Target0)
+{
+  float4 r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17;
+  uint4 bitmask, uiDest;
+  float4 fDest;
+
+  r0.xyzw = t13.SampleLevel(s0_s, v1.xy, 0).xyzw;
+  r0.y = cmp(0 >= r0.x);
+  if (r0.y != 0) {
+    o0.xyzw = float4(0,0,0,0);
+    return;
+  }
+  r0.y = 1 + -r0.x;
+  r0.z = r0.y * 2 + -1;
+  r1.xyzw = v1.zwxy * float4(2,2,2,2) + float4(-1,-1,-1,-1);
+  r2.xyzw = cb0[44].xyzw * -r1.yyyy;
+  r2.xyzw = cb0[43].xyzw * r1.xxxx + r2.xyzw;
+  r2.xyzw = cb0[45].xyzw * r0.zzzz + r2.xyzw;
+  r2.xyzw = cb0[46].xyzw + r2.xyzw;
+  r2.xyz = float3(1,1,-1) * r2.xyz;
+  r2.yzw = r2.xzy / r2.www;
+  r0.zw = cb0[154].xy * v1.xy;
+  r3.xy = (uint2)r0.zw;
+  r3.zw = float2(0,0);
+  r3.xyzw = t10.Load(r3.xyz).xyzw;
+  r4.xyz = cb0[147].xyz * r3.yyy;
+  r4.xyz = cb0[146].xyz * r3.xxx + r4.xyz;
+  r4.xyz = cb0[148].xyz * r3.zzz + r4.xyz;
+  r1.x = abs(r4.z);
+  r1.x = cmp(r1.x < abs(r4.x));
+  r5.yz = float2(-1,1) * r4.yx;
+  r5.w = 0;
+  r4.w = 0;
+  r5.xyz = r1.xxx ? r5.yzw : r4.wzy;
+  r1.x = dot(r5.xyz, r5.xyz);
+  r1.x = rsqrt(r1.x);
+  r5.xyz = r5.xyz * r1.xxx;
+  r4.xyz = float3(1,1,-1) * r4.xyz;
+  r6.xyz = r5.zxy * r4.yzx;
+  r6.xyz = r5.yzx * r4.zxy + -r6.xyz;
+  r1.xy = r0.zw / cb0[165].xx;
+  r7.xy = cb0[144].xy * r1.xy;
+  r7.xyzw = t12.SampleLevel(s1_s, r7.xy, 0).xyzw;
+  r4.w = trunc(cb0[154].w);
+  r1.xy = r4.ww * float2(2.08299994,4.8670001) + r1.xy;
+  r4.w = 52 * r7.z;
+  r1.x = dot(r1.xy, r7.xy);
+  r1.x = frac(r1.x);
+  r1.x = r4.w * r1.x;
+  r1.x = frac(r1.x);
+  r1.y = cb0[159].x * r7.y;
+  r1.x = 6.28318548 * r1.x;
+  sincos(r1.x, r1.x, r8.x);
+  r9.xyzw = cb0[88].xyzw * -r1.wwww;
+  r9.xyzw = cb0[87].xyzw * r1.zzzz + r9.xyzw;
+  r9.xyzw = cb0[89].xyzw * r0.xxxx + r9.xyzw;
+  r9.xyzw = cb0[90].xyzw + r9.xyzw;
+  r7.yzw = r9.xyz / r9.www;
+  r0.x = cb0[154].z + r7.x;
+  r0.x = frac(r0.x);
+  r1.z = 1 + -r0.x;
+  r1.w = rsqrt(r1.z);
+  r1.z = r1.z * r1.w;
+  r1.w = max(9.99999994e-009, r0.x);
+  r1.w = rsqrt(r1.w);
+  r0.x = r1.w * r0.x;
+  r1.w = r8.x * r0.x;
+  r0.x = r1.x * r0.x;
+  r6.xyz = r6.xyz * r0.xxx;
+  r5.xyz = r5.xyz * r1.www + r6.xyz;
+  r1.xzw = r4.xyz * r1.zzz + r5.xyz;
+  r4.yzw = r1.xzw * cb0[156].yyy + r2.ywz;
+  r0.x = cmp(r4.w < 1);
+  r5.x = 1 + -r2.z;
+  r5.x = r5.x / r1.w;
+  r5.x = abs(r5.x);
+  r5.yzw = r1.xzw * r5.xxx + r2.ywz;
+  r4.x = cb0[156].y;
+  r4.xyzw = r0.xxxx ? r5.xyzw : r4.xyzw;
+  r1.xz = cb0[40].xy * r4.zz;
+  r1.xz = cb0[39].xy * r4.yy + r1.xz;
+  r1.xz = cb0[41].xy * r4.ww + r1.xz;
+  r1.xz = cb0[42].xy + r1.xz;
+  r1.xz = float2(1,1) + r1.xz;
+  r5.xy = float2(0.5,0.5) * r1.xz;
+  r1.xz = r1.xz * float2(0.5,0.5) + -v1.xy;
+  r1.xz = cb0[145].zw * r1.xz;
+  r0.x = max(abs(r1.x), abs(r1.z));
+  r0.x = max(1, r0.x);
+  r1.x = min(cb0[156].z, r0.x);
+  r1.z = (int)r1.x;
+  r1.x = trunc(r1.x);
+  r1.x = 1 / r1.x;
+  r0.x = 1 / r0.x;
+  r2.xy = v1.xy;
+  r5.z = r4.w;
+  r5.xyz = r5.xyz + -r2.xyz;
+  r1.w = cb0[26].z + -cb0[26].y;
+  r4.yz = v1.xy;
+  r2.w = 0;
+  r5.w = 0;
+  r6.xy = float2(1,0);
+  while (true) {
+    r6.z = cmp((int)r1.z >= (int)r6.x);
+    r6.w = ~(int)r5.w;
+    r6.z = r6.z ? r6.w : 0;
+    r6.y = 0;
+    if (r6.z == 0) break;
+    r6.z = (int)r6.x;
+    r6.w = r6.z * r1.x;
+    r6.w = r6.w * r6.w;
+    r6.z = r6.z * r0.x;
+    r6.z = max(r6.w, r6.z);
+    r6.z = r1.y * r1.x + r6.z;
+    r8.xyz = r6.zzz * r5.xyz + r2.xyz;
+    r6.zw = cmp(r8.xy < float2(0,0));
+    r9.xy = cmp(r8.xy >= float2(1,1));
+    r6.zw = (int2)r6.zw | (int2)r9.xy;
+    r6.z = (int)r6.w | (int)r6.z;
+    r6.w = r6.z ? 0.000000 : 0;
+    if (r6.w != 0) {
+      r4.yz = r8.xy;
+      r6.y = -1;
+      break;
+    }
+    r9.xyzw = t13.SampleLevel(s0_s, r8.xy, 0).xyzw;
+    r6.w = 1 + -r9.x;
+    r6.w = r6.w * r1.w + cb0[26].y;
+    r6.w = r8.z + -r6.w;
+    r7.x = cmp(0.0199999996 < r6.w);
+    r6.w = cmp(r6.w < cb0[156].w);
+    r5.w = r6.w ? r7.x : 0;
+    r2.w = r8.z;
+    r6.x = (int)r6.x + 1;
+    r4.yz = r8.xy;
+    r6.xy = r6.xz;
+  }
+  if (r6.y == 0) {
+    if (r5.w != 0) {
+      r0.x = r2.w + -r2.z;
+      r0.x = r4.x * r0.x;
+      r1.x = r4.w + -r2.z;
+      r1.x = 9.99999975e-005 + r1.x;
+      r0.x = r0.x / r1.x;
+      r0.x = r0.x * r0.x + 1;
+      r0.x = 1 / r0.x;
+      r2.xyzw = t11.SampleLevel(s0_s, r4.yz, 0).xyzw;
+      r1.xyz = max(float3(0,0,0), r2.xyz);
+      r1.xyz = min(float3(32,32,32), r1.xyz);
+      r0.x = -1 + r0.x;
+      r0.x = cb0[155].z * r0.x + 1;
+      r1.xyz = r1.xyz * r0.xxx;
+    } else {
+      r1.xyz = float3(0,0,0);
+    }
+    r1.xyz = (int3)r1.xyz & (int3)r5.www;
+  } else {
+    r1.xyz = float3(0,0,0);
+  }
+  r2.xyz = -cb0[25].xyz + r7.yzw;
+  r0.x = dot(r2.xyz, r2.xyz);
+  r0.x = rsqrt(r0.x);
+  r4.xyz = r2.xyz * r0.xxx;
+  r2.w = trunc(cb2[8].x);
+  r0.zw = r2.ww * float2(2.08299994,4.8670001) + r0.zw;
+  r0.z = dot(r0.zw, float2(0.0671105608,0.00583714992));
+  r0.z = frac(r0.z);
+  r0.z = 52.9829178 * r0.z;
+  r0.z = frac(r0.z);
+  r5.xy = float2(100,1000) * r0.zz;
+  r5.xy = frac(r5.xy);
+  r5.xy = float2(-0.5,-0.5) + r5.xy;
+  r5.yzw = cb0[75].xyz * r5.yyy;
+  r5.xyz = cb0[76].xyz * r5.xxx + r5.yzw;
+  r2.xyz = r2.xyz * r0.xxx + r5.xyz;
+  r0.x = cmp(0 < cb2[5].w);
+  r0.z = cb2[5].w * r0.z;
+  r2.xyz = r0.zzz * r2.xyz + r7.yzw;
+  r0.xzw = r0.xxx ? r2.xyz : r7.yzw;
+  r0.xzw = -cb2[0].xyz + r0.xzw;
+  r0.xzw = r3.xyz * cb2[7].xxx + r0.xzw;
+  r0.xzw = r4.xyz * cb2[7].yyy + r0.xzw;
+  r2.xyz = cb2[2].www * r0.xzw;
+  r2.xyz = floor(r2.xyz);
+  r4.xyz = cmp(r2.xyz >= cb2[1].xyz);
+  r2.w = r4.y ? r4.x : 0;
+  r2.w = r4.z ? r2.w : 0;
+  r4.xyz = cmp(cb2[2].xyz >= r2.xyz);
+  r4.x = r4.y ? r4.x : 0;
+  r4.x = r4.z ? r4.x : 0;
+  r2.w = r4.x ? r2.w : 0;
+  if (r2.w != 0) {
+    r4.xyz = -cb2[5].xyz + r2.xyz;
+    r4.xyz = (uint3)r4.xyz;
+    r2.w = mad((int)r4.y, asint(cb2[6].x), (int)r4.x);
+    r2.w = mad((int)r4.z, asint(cb2[6].y), (int)r2.w);
+    r4.x = t1[r2.w].val[0/4];
+    r4.y = t1[r2.w].val[0/4+1];
+    r4.z = t1[r2.w].val[0/4+2];
+    r5.x = (uint)r4.x >> 29;
+    r5.yw = (uint2)r4.yz >> 10;
+    r5.z = (uint)r4.y >> 20;
+    r2.w = (uint)r5.x;
+    r2.w = 1.58496249 * r2.w;
+    r2.w = exp2(r2.w);
+    r2.w = round(r2.w);
+    r6.xyz = (int3)r4.xyz & int3(0x1fffffff,1023,1023);
+    r5.xyz = (int3)r5.yzw & int3(1023,1023,1023);
+    r4.y = (uint)r4.z >> 20;
+    r7.z = (int)r4.y & 1023;
+    r4.x = cmp((int)r4.x != -1);
+    r2.xyz = -r2.xyz * cb2[1].www + r0.xzw;
+    r2.w = cb2[3].w * r2.w;
+    r2.xyz = r2.xyz / r2.www;
+    r2.xyz = floor(r2.xyz);
+    r2.xyz = (uint3)r2.xyz;
+    r2.xyz = min(uint3(26,26,26), (uint3)r2.xyz);
+    r8.x = -(int)r6.y;
+    r8.yz = -(int2)r5.xy;
+    r2.xyz = (int3)r2.xyz + (int3)r8.xyz;
+    r7.x = r6.z;
+    r7.y = r5.z;
+    r4.yzw = cmp((uint3)r2.xyz < (uint3)r7.xyz);
+    r2.w = r4.z ? r4.y : 0;
+    r2.w = r4.w ? r2.w : 0;
+    if (r2.w != 0) {
+      r2.w = (int)r5.z * (int)r6.z;
+      r2.x = mad((int)r2.x, (int)r5.z, (int)r2.y);
+      r2.x = mad((int)r2.z, (int)r2.w, (int)r2.x);
+      r2.x = mad((int)r6.x, 243, (int)r2.x);
+      r2.x = t0[r2.x].val[0/4];
+    } else {
+      r2.x = -1;
+    }
+    r2.x = r4.x ? r2.x : -1;
+  } else {
+    r2.x = -1;
+  }
+  r2.y = cmp((int)r2.x != -1);
+  r2.z = ~(int)r2.y;
+  if (r2.y != 0) {
+    r2.w = (uint)r2.x >> 28;
+    r2.x = (int)r2.x & 0x0fffffff;
+    r2.x = (uint)r2.x;
+    r4.x = cb2[4].w * r2.x;
+    r4.z = floor(r4.x);
+    r4.w = cb2[3].x * cb2[3].y;
+    r2.x = -r4.z * r4.w + r2.x;
+    r4.w = cb2[4].x * r2.x;
+    r4.y = floor(r4.w);
+    r2.x = -r4.y * cb2[3].x + r2.x;
+    r4.x = floor(r2.x);
+    r2.x = (uint)r2.w;
+    r2.x = 1.58496249 * r2.x;
+    r2.x = exp2(r2.x);
+    r2.x = cb2[3].w * r2.x;
+    r0.xzw = r0.xzw / r2.xxx;
+    r0.xzw = frac(r0.xzw);
+    r4.xyz = float3(0.5,0.5,0.5) + r4.xyz;
+    r0.xzw = r0.xzw * float3(3,3,3) + r4.xyz;
+    r0.xzw = cb2[4].xyz * r0.xzw;
+    r2.x = cmp(asint(cb2[6].z) == 2);
+    if (r2.x != 0) {
+      r4.xyz = r0.xzw * cb2[3].xyz + float3(-0.5,-0.5,-0.5);
+      r5.xyz = frac(r4.xyz);
+      r4.xyz = (int3)r4.xyz;
+      r4.w = 0;
+      r4.xyzw = t7.Load(r4.xyzw).xyzw;
+      r2.x = (uint)cb2[0].w;
+      r2.x = cmp((int)r2.x == 1);
+      r2.w = 255 * r4.x;
+      r2.w = (uint)r2.w;
+      r4.y = cb2[9].x ? r4.x : 0;
+      r4.z = (uint)r4.x >> 8;
+      r4.w = (uint)r4.x >> 16;
+      r4.x = (uint)r4.x >> 24;
+      r4.z = (int)r4.z | (int)r4.y;
+      r4.y = cb2[9].y ? r4.z : r4.y;
+      r4.z = (int)r4.w | (int)r4.y;
+      r4.y = cb2[9].z ? r4.z : r4.y;
+      r4.x = (int)r4.x | (int)r4.y;
+      r4.x = cb2[9].w ? r4.x : r4.y;
+      r4.x = (int)r4.x & 255;
+      r2.x = r2.x ? r2.w : r4.x;
+      r4.x = t3[r2.x].val[0/4];
+      r6.xyzw = (int4)r4.xxxx & int4(4,2,32,16);
+      r6.xyzw = (uint4)r6.xyzw;
+      r6.xyzw = min(float4(1,1,1,1), r6.xyzw);
+      r4.yz = r6.yw * r5.xy + -r5.xy;
+      r6.xy = r6.xz + r4.yz;
+      r4.yz = (int2)r4.xx & int2(256,128);
+      r4.yz = (uint2)r4.yz;
+      r4.yz = min(float2(1,1), r4.yz);
+      r2.w = r4.z * r5.z + -r5.z;
+      r6.z = r4.y + r2.w;
+      r4.yzw = r6.xyz * cb2[4].xyz + r0.xzw;
+      r6.xyzw = t4.SampleLevel(s2_s, r4.yzw, 0).wxyz;
+      r7.xyzw = t5.SampleLevel(s2_s, r4.yzw, 0).xyzw;
+      r8.xyzw = t6.SampleLevel(s2_s, r4.yzw, 0).xyzw;
+      r9.xy = cmp(float2(0,0) < cb2[8].zw);
+      if (r9.x != 0) {
+        r10.xyzw = t8.SampleLevel(s2_s, r4.yzw, 0).xyzw;
+      } else {
+        r10.xyzw = float4(0,0,0,0);
+      }
+      if (r9.y != 0) {
+        r4.yzw = r4.yzw * cb2[3].xyz + float3(-0.5,-0.5,-0.5);
+        r11.xyz = (int3)r4.yzw;
+        r11.w = 0;
+        r11.xyzw = t9.Load(r11.xyzw).xyzw;
+        r2.w = 255 * r11.x;
+        r2.w = (uint)r2.w;
+        r4.y = cmp((int)r2.w == 255);
+        r11.x = t2[r2.w].val[0/4];
+        r11.y = t2[r2.w].val[0/4+1];
+        r11.z = t2[r2.w].val[0/4+2];
+        r4.yzw = r4.yyy ? float3(0,0,0) : r11.xyz;
+      } else {
+        r4.yzw = float3(0,0,0);
+      }
+      r2.x = cmp((int)r2.x != 255);
+      if (r2.x != 0) {
+        r11.x = (uint)r4.x >> 1;
+        r11.y = (uint)r4.x >> 4;
+        r11.z = (uint)r4.x >> 7;
+        r11.w = (uint)r4.x >> 9;
+        r12.xyzw = (int4)r11.xyzw & int4(3,3,3,1);
+        r9.yzw = (int3)r4.xxx & int3(1,8,64);
+        r9.yzw = (uint3)r9.yzw;
+        r11.xyz = (int3)r12.xyz + int3(-1,-1,-1);
+        r11.xyz = (int3)r11.xyz;
+        r2.x = r11.x * r5.x + r9.y;
+        r9.yz = min(float2(1,1), r9.zw);
+        r9.yz = r11.yz * r5.yz + r9.yz;
+        r2.x = r9.y * r2.x;
+        r12.x = (uint)r11.w >> 1;
+        r12.y = (uint)r11.w >> 4;
+        r12.z = (uint)r11.w >> 7;
+        r12.xyz = (int3)r12.xyz & int3(3,3,3);
+        r2.w = (uint)r12.w;
+        r12.xyz = (int3)r12.xyz + int3(-1,-1,-1);
+        r12.xyz = (int3)r12.xyz;
+        r2.w = r12.x * r5.x + r2.w;
+        r9.yw = (int2)r11.ww & int2(8,64);
+        r9.yw = (uint2)r9.yw;
+        r9.yw = min(float2(1,1), r9.yw);
+        r9.yw = r12.yz * r5.yz + r9.yw;
+        r2.w = r9.y * r2.w;
+        r11.xy = r9.zw * r2.xw;
+        r2.w = (uint)r4.x >> 18;
+        r12.x = (uint)r2.w >> 1;
+        r12.y = (uint)r2.w >> 4;
+        r12.z = (uint)r2.w >> 7;
+        r12.xyz = (int3)r12.xyz & int3(3,3,3);
+        r13.xyz = (int3)r2.www & int3(1,8,64);
+        r13.xyz = (uint3)r13.xyz;
+        r12.xyz = (int3)r12.xyz + int3(-1,-1,-1);
+        r12.xyz = (int3)r12.xyz;
+        r4.x = r12.x * r5.x + r13.x;
+        r9.yw = min(float2(1,1), r13.yz);
+        r9.yw = r12.yz * r5.yz + r9.yw;
+        r4.x = r9.y * r4.x;
+        r11.z = r4.x * r9.w;
+        r2.x = r2.x * r9.z + r11.y;
+        r2.x = r4.x * r9.w + r2.x;
+        r2.x = max(9.99999975e-005, r2.x);
+        r2.x = 1 / r2.x;
+        r9.yzw = r11.xyz * r2.xxx;
+        r11.xyz = r9.yyy * r6.yzw;
+        r6.y = r7.w;
+        r6.z = r8.w;
+        r6.xyz = r6.xyz * r9.yyy;
+        r7.xyz = r9.yyy * r7.xyz;
+        r8.xyz = r9.yyy * r8.xyz;
+        r10.xyzw = r10.xyzw * r9.yyyy;
+        r12.xy = cmp(r9.zw != float2(0,0));
+        if (r12.x != 0) {
+          r13.xyzw = (int4)r11.wwww & int4(4,2,32,16);
+          r13.xyzw = (uint4)r13.xyzw;
+          r13.xyzw = min(float4(1,1,1,1), r13.xyzw);
+          r12.xz = r13.yw * r5.xy + -r5.xy;
+          r13.xy = r13.xz + r12.xz;
+          r12.xz = (int2)r11.ww & int2(256,128);
+          r12.xz = (uint2)r12.xz;
+          r12.xz = min(float2(1,1), r12.xz);
+          r2.x = r12.z * r5.z + -r5.z;
+          r13.z = r12.x + r2.x;
+          r12.xzw = r13.xyz * cb2[4].xyz + r0.xzw;
+          r13.xyzw = t4.SampleLevel(s2_s, r12.xzw, 0).xyzw;
+          r14.xyzw = t5.SampleLevel(s2_s, r12.xzw, 0).xyzw;
+          r15.xyzw = t6.SampleLevel(s2_s, r12.xzw, 0).xyzw;
+          if (r9.x != 0) {
+            r16.xyzw = t8.SampleLevel(s2_s, r12.xzw, 0).xyzw;
+          } else {
+            r16.xyzw = float4(0,0,0,0);
+          }
+          r17.x = r13.w;
+          r17.y = r14.w;
+          r17.z = r15.w;
+          r11.xyz = r13.xyz * r9.zzz + r11.xyz;
+          r6.xyz = r17.xyz * r9.zzz + r6.xyz;
+          r7.xyz = r14.xyz * r9.zzz + r7.xyz;
+          r8.xyz = r15.xyz * r9.zzz + r8.xyz;
+          r10.xyzw = r16.xyzw * r9.zzzz + r10.xyzw;
+        }
+        if (r12.y != 0) {
+          r12.xyzw = (int4)r2.wwww & int4(4,2,32,16);
+          r12.xyzw = (uint4)r12.xyzw;
+          r12.xyzw = min(float4(1,1,1,1), r12.xyzw);
+          r5.xy = r12.yw * r5.xy + -r5.xy;
+          r12.xy = r12.xz + r5.xy;
+          r2.xw = (int2)r2.ww & int2(256,128);
+          r2.xw = (uint2)r2.xw;
+          r2.xw = min(float2(1,1), r2.xw);
+          r2.w = r2.w * r5.z + -r5.z;
+          r12.z = r2.x + r2.w;
+          r5.xyz = r12.xyz * cb2[4].xyz + r0.xzw;
+          r12.xyzw = t4.SampleLevel(s2_s, r5.xyz, 0).xyzw;
+          r13.xyzw = t5.SampleLevel(s2_s, r5.xyz, 0).xyzw;
+          r14.xyzw = t6.SampleLevel(s2_s, r5.xyz, 0).xyzw;
+          if (r9.x != 0) {
+            r5.xyzw = t8.SampleLevel(s2_s, r5.xyz, 0).xyzw;
+          } else {
+            r5.xyzw = float4(0,0,0,0);
+          }
+          r9.x = r12.w;
+          r9.y = r13.w;
+          r9.z = r14.w;
+          r11.xyz = r12.xyz * r9.www + r11.xyz;
+          r6.xyz = r9.xyz * r9.www + r6.xyz;
+          r7.xyz = r13.xyz * r9.www + r7.xyz;
+          r8.xyz = r14.xyz * r9.www + r8.xyz;
+          r10.xyzw = r5.xyzw * r9.wwww + r10.xyzw;
+        }
+      } else {
+        r11.xyz = r6.yzw;
+        r6.y = r7.w;
+        r6.z = r8.w;
+      }
+    } else {
+      r2.x = cmp(asint(cb2[6].z) == 1);
+      if (r2.x != 0) {
+        r5.xyz = r0.xzw * cb2[3].xyz + float3(-0.5,-0.5,-0.5);
+        r9.xyz = (int3)r5.xyz;
+        r9.w = 0;
+        r9.xyzw = t7.Load(r9.xyzw).xyzw;
+        r2.x = (uint)cb2[0].w;
+        r2.x = cmp((int)r2.x == 1);
+        r2.w = 255 * r9.x;
+        r2.w = (uint)r2.w;
+        r4.x = cb2[9].x ? r9.x : 0;
+        r5.w = (uint)r9.x >> 8;
+        r9.y = (uint)r9.x >> 16;
+        r9.x = (uint)r9.x >> 24;
+        r5.w = (int)r4.x | (int)r5.w;
+        r4.x = cb2[9].y ? r5.w : r4.x;
+        r5.w = (int)r9.y | (int)r4.x;
+        r4.x = cb2[9].z ? r5.w : r4.x;
+        r5.w = (int)r9.x | (int)r4.x;
+        r4.x = cb2[9].w ? r5.w : r4.x;
+        r4.x = (int)r4.x & 255;
+        r2.x = r2.x ? r2.w : r4.x;
+        r2.w = cmp((int)r2.x != 255);
+        if (r2.w != 0) {
+          r5.xyz = frac(r5.xyz);
+          r9.xyz = float3(1,1,1) + -r5.xyz;
+          r2.w = r9.x * r9.y;
+          r4.x = r2.w * r9.z;
+          r12.xyzw = (int4)r2.xxxx & int4(1,2,4,8);
+          r5.w = (int)r12.x;
+          r13.xyzw = r9.yyxx * r5.xxyy;
+          r14.xyzw = r13.yyww * r9.zzzz;
+          r9.xyw = min(uint3(1,1,1), (uint3)r12.yzw);
+          r9.xyw = (int3)r9.xyw;
+          r12.xyzw = r14.xyzw * r9.xxyy;
+          r4.x = r4.x * r5.w + r12.y;
+          r4.x = r14.w * r9.y + r4.x;
+          r5.w = r5.x * r5.y;
+          r9.x = r5.w * r9.z;
+          r9.y = r9.x * r9.w;
+          r4.x = r9.x * r9.w + r4.x;
+          r2.w = r2.w * r5.z;
+          r14.xyzw = (int4)r2.xxxx & int4(16,32,64,128);
+          r14.xyzw = min(uint4(1,1,1,1), (uint4)r14.xyzw);
+          r14.xyzw = (int4)r14.xyzw;
+          r2.x = r14.x * r2.w;
+          r2.w = r2.w * r14.x + r4.x;
+          r13.xyzw = r13.xyzw * r5.zzzz;
+          r15.xyzw = r13.xyzw * r14.yyzz;
+          r2.w = r13.y * r14.y + r2.w;
+          r2.w = r13.w * r14.z + r2.w;
+          r4.x = r5.w * r5.z;
+          r5.w = r4.x * r14.w;
+          r2.w = r4.x * r14.w + r2.w;
+          r2.w = max(9.99999975e-005, r2.w);
+          r2.w = 1 / r2.w;
+          r12.xyzw = r12.xyzw * r2.wwww;
+          r5.xyz = r12.xyy * float3(1,0,0) + -r5.xyz;
+          r5.xyz = r12.zwz * float3(0,1,0) + r5.xyz;
+          r4.x = r9.y * r2.w;
+          r5.xyz = r4.xxx * float3(1,1,0) + r5.xyz;
+          r2.x = r2.x * r2.w;
+          r5.xyz = r2.xxx * float3(0,0,1) + r5.xyz;
+          r9.xyzw = r15.xyzw * r2.wwww;
+          r5.xyz = r9.xyx * float3(1,0,1) + r5.xyz;
+          r5.xyz = r9.zww * float3(0,1,1) + r5.xyz;
+          r5.xyz = r5.www * r2.www + r5.xyz;
+          r0.xzw = r5.xyz * cb2[4].xyz + r0.xzw;
+        }
+      }
+      r6.xyzw = t4.SampleLevel(s2_s, r0.xzw, 0).wxyz;
+      r7.xyzw = t5.SampleLevel(s2_s, r0.xzw, 0).xyzw;
+      r8.xyzw = t6.SampleLevel(s2_s, r0.xzw, 0).xyzw;
+      r2.xw = cmp(float2(0,0) < cb2[8].zw);
+      if (r2.x != 0) {
+        r10.xyzw = t8.SampleLevel(s2_s, r0.xzw, 0).xyzw;
+      } else {
+        r10.xyzw = float4(0,0,0,0);
+      }
+      if (r2.w != 0) {
+        r0.xzw = r0.xzw * cb2[3].xyz + float3(-0.5,-0.5,-0.5);
+        r5.xyz = (int3)r0.xzw;
+        r5.w = 0;
+        r5.xyzw = t9.Load(r5.xyzw).xyzw;
+        r0.x = 255 * r5.x;
+        r0.x = (uint)r0.x;
+        r0.z = cmp((int)r0.x == 255);
+        r5.x = t2[r0.x].val[0/4];
+        r5.y = t2[r0.x].val[0/4+1];
+        r5.z = t2[r0.x].val[0/4+2];
+        r4.yzw = r0.zzz ? float3(0,0,0) : r5.xyz;
+      } else {
+        r4.yzw = float3(0,0,0);
+      }
+      r11.xyz = r6.yzw;
+      r6.y = r7.w;
+      r6.z = r8.w;
+    }
+  } else {
+    r10.xyzw = float4(0,0,0,0);
+    r11.xyz = float3(0,0,0);
+    r6.xyz = float3(0,0,0);
+    r7.xyz = float3(0,0,0);
+    r8.xyz = float3(0,0,0);
+    r4.yzw = float3(0,0,0);
+  }
+  r0.x = cmp((int)r2.z != -1);
+  if (r0.x != 0) {
+    r0.xzw = float3(-0.5,-0.5,-0.5) + r6.xyz;
+    r2.xzw = float3(4,4,4) * r11.xyz;
+    r0.xzw = r2.xxx * r0.xzw;
+    r5.xyz = float3(-0.5,-0.5,-0.5) + r7.xyz;
+    r5.xyz = r5.xyz * r2.zzz;
+    r9.xyz = float3(-0.5,-0.5,-0.5) + r8.xyz;
+    r2.xzw = r9.xyz * r2.www;
+    r0.xzw = r2.yyy ? r0.xzw : r6.xyz;
+    r5.xyz = r2.yyy ? r5.xyz : r7.xyz;
+    r2.xyz = r2.yyy ? r2.xzw : r8.xyz;
+    r6.x = dot(r0.xzw, r3.xyz);
+    r6.y = dot(r5.xyz, r3.xyz);
+    r6.z = dot(r2.xyz, r3.xyz);
+    r0.xzw = r6.xyz + r11.xyz;
+    r2.yzw = float3(0.488602519,0.488602519,0.488602519) * r3.xyz;
+    r2.x = 0.282094806;
+    r2.x = dot(r2.xyzw, r10.xyzw);
+    r2.x = cb2[8].z * r2.x;
+    r2.yz = cmp(float2(0,0) < cb2[8].zw);
+    r2.w = dot(r4.yzw, r4.yzw);
+    r4.x = cmp(r2.w < 0.200000003);
+    r2.w = rsqrt(r2.w);
+    r4.yzw = r4.yzw * r2.www;
+    r4.xyz = r4.xxx ? r3.xyz : r4.yzw;
+    r4.xyz = r2.zzz ? r4.xyz : r3.xyz;
+    r4.w = 1;
+    r5.x = dot(cb1[27].xyzw, r4.xyzw);
+    r5.y = dot(cb1[28].xyzw, r4.xyzw);
+    r5.z = dot(cb1[29].xyzw, r4.xyzw);
+    r6.xyzw = r4.xyzz * r4.yzzx;
+    r7.x = dot(cb1[30].xyzw, r6.xyzw);
+    r7.y = dot(cb1[31].xyzw, r6.xyzw);
+    r7.z = dot(cb1[32].xyzw, r6.xyzw);
+    r2.z = r4.y * r4.y;
+    r2.z = r4.x * r4.x + -r2.z;
+    r4.xyz = cb1[33].xyz * r2.zzz + r7.xyz;
+    r4.xyz = r5.xyz + r4.xyz;
+    r2.xzw = r2.xxx * r4.xyz + r0.xzw;
+    r0.xzw = r2.yyy ? r2.xzw : r0.xzw;
+    r0.xzw = cb2[8].yyy * r0.xzw;
+  } else {
+    r3.w = 1;
+    r2.x = dot(cb1[27].xyzw, r3.xyzw);
+    r2.y = dot(cb1[28].xyzw, r3.xyzw);
+    r2.z = dot(cb1[29].xyzw, r3.xyzw);
+    r4.xyzw = r3.xyzz * r3.yzzx;
+    r5.x = dot(cb1[30].xyzw, r4.xyzw);
+    r5.y = dot(cb1[31].xyzw, r4.xyzw);
+    r5.z = dot(cb1[32].xyzw, r4.xyzw);
+    r2.w = r3.y * r3.y;
+    r2.w = r3.x * r3.x + -r2.w;
+    r3.xyz = cb1[33].xyz * r2.www + r5.xyz;
+    r0.xzw = r3.xyz + r2.xyz;
+  }
+  r0.xzw = cb0[165].www * r0.xzw;
+  r0.xzw = max(cb0[175].xyz, r0.xzw);
+  r0.xzw = r1.xyz + r0.xzw;
+  r1.x = dot(r0.xzw, float3(0.298999995,0.587000012,0.114));
+  r1.y = 0.00100000005 + r1.x;
+  r1.y = 1 / r1.y;
+  r1.y = saturate(cb0[155].y * r1.y);
+  r0.xzw = r1.yyy * r0.xzw;
+  r1.x = cmp(cb0[160].x < r1.x);
+  r1.x = r1.x ? 1.000000 : 0;
+  o0.xyz = r1.xxx * r0.xzw;
+  o0.w = r0.y * r1.w + cb0[26].y;
+  return;
+}
