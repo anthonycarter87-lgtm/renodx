@@ -26,13 +26,22 @@ jobs:
       - name: Decompile dump
         shell: pwsh
         run: |
+          Get-ChildItem bin -ErrorAction Continue | Format-Table Name,Length | Out-String | Write-Host
           $bin = (Resolve-Path bin).Path
           $exe = Join-Path $bin 'cmd_Decompiler.exe'
+          Write-Host "exe exists: $(Test-Path $exe)"
           $out = 'tools/fm27/hlsl'
           New-Item -ItemType Directory -Force $out | Out-Null
           $work = Join-Path $env:RUNNER_TEMP 'decomp'
           New-Item -ItemType Directory -Force $work | Out-Null
           $ok = 0; $fail = @()
+          $first = Get-ChildItem tools/fm27/dump -Filter '*.ps_4_0.cso' | Select-Object -First 1
+          $t = Join-Path $work $first.Name; Copy-Item $first.FullName $t -Force
+          Push-Location $bin
+          & $exe -D $t 2>&1 | Out-String | Write-Host
+          Write-Host "exit code: $LASTEXITCODE"
+          Pop-Location
+          Get-ChildItem $work | Format-Table Name,Length | Out-String | Write-Host
           foreach ($f in Get-ChildItem tools/fm27/dump -Filter *.cso) {
             if ($f.Name -notmatch '\.(ps|cs)_') { continue }
             $in = Join-Path $work $f.Name
