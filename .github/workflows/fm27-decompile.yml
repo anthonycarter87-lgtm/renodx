@@ -29,6 +29,11 @@ jobs:
           Get-ChildItem bin -ErrorAction Continue | Format-Table Name,Length | Out-String | Write-Host
           $bin = (Resolve-Path bin).Path
           $exe = Join-Path $bin 'cmd_Decompiler.exe'
+          $zip = Get-ChildItem $bin -Filter 'cmd_Decompiler-*.zip' | Select-Object -First 1
+          $ex = Join-Path $env:RUNNER_TEMP 'cmdzip'
+          Expand-Archive $zip.FullName $ex -Force
+          Get-ChildItem $ex -Recurse | Select-Object -ExpandProperty FullName | Write-Host
+          Get-ChildItem $ex -Recurse -Filter '*.dll' | Copy-Item -Destination $bin -Force
           Write-Host "exe exists: $(Test-Path $exe)"
           $out = 'tools/fm27/hlsl'
           New-Item -ItemType Directory -Force $out | Out-Null
