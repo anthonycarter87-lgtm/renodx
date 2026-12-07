@@ -71,6 +71,7 @@ struct ShaderInjectData {
   float swap_chain_encoding;
   float swap_chain_encoding_color_space;
   float custom_flip_uv_y;
+  float custom_shadow_depth;
 };
 
 #ifndef __cplusplus

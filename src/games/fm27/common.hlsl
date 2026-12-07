@@ -42,3 +42,10 @@ float3 FM27ToneMapLut(float3 untonemapped_bt709, float3 vanilla_sdr_bt709) {
   }
   return renodx::draw::RenderIntermediatePass(max(0.f, color));
 }
+
+// Deepens the game's cast shadows. raw = PCF result, shadowed = raw after the game's own shadow strength.
+float FM27ShadowDepth(float raw, float shadowed) {
+  const float depth = shader_injection.custom_shadow_depth;
+  float shadow = lerp(shadowed, raw, saturate(depth));
+  return pow(saturate(shadow), 1.f + 3.f * depth);
+}
